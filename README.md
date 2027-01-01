@@ -31,7 +31,7 @@ Each one has its own link preview. The casino link unfurls as a crypto-casino pr
 
 ### `uwutoowo.com`: Pootreon
 
-The page looks like a creator's Patreon before you've joined: banner, member count, locked posts and three tiers (Slab Rat is free, Lab Assistant is $5, Mad Scientist is $69). You can scroll, flip through the carousels, open the membership screen and compare yearly prices. Pick a tier and it goes off. So does clicking a locked post, a tab or the avatar.
+The page looks like a creator's Patreon before you've joined: banner, member count, locked posts and three tiers (Slab Rat is free, Lab Assistant is $5, Mad Scientist is $69). You can scroll, flip through the carousels, open the membership screen and compare yearly prices. The YouTube, Twitch and X links go to his real profiles. Pick a tier and it goes off. So does clicking a locked post, a tab or the avatar.
 
 There are no form fields anywhere on it, so nobody can type in a real email or card number.
 

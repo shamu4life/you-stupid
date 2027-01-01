@@ -81,7 +81,7 @@ h1{font-size:40px;line-height:48px;font-weight:500;letter-spacing:-.03em;margin-
 .stats small{display:block;font-size:14px;line-height:19.6px;color:var(--mut)}
 .stats b{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-weight:550;line-height:20.8px;letter-spacing:-.02em}
 .soc{display:flex;gap:8px;margin:15px 0 -8px}
-.soc button{display:flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 9px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:12px}
+.soc a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:5px;height:28px;padding:0 11px 0 9px;border:1px solid var(--line);border-radius:999px;font-weight:600;font-size:12px}
 section{margin-top:48px}
 .sh{display:flex;align-items:center;gap:12px;margin-bottom:18px;min-height:34px}
 .sh h2,.row h3,.latest h3{font-size:22px;line-height:28.6px;font-weight:550;letter-spacing:-.02em}
@@ -159,7 +159,7 @@ footer .fb{display:flex;gap:8px}
   h1{font-size:30px;line-height:36px;margin-top:50px}
   .about{flex-direction:column;gap:12px;margin-top:13px}
   .stats{display:flex;text-align:left;gap:32px}.stats b{justify-content:flex-start}
-  .soc{display:flex;margin-top:12px;flex-wrap:wrap}.soc button{height:32px;font-size:14px;padding:0 12px 0 10px}
+  .soc{display:flex;margin-top:12px;flex-wrap:wrap}.soc a{height:32px;font-size:14px;padding:0 12px 0 10px}
   .acts{order:5;padding-top:28px}.acts .btn:not(.r){flex:1;height:38px}
   .acts .gift{display:none}.acts .dots{position:absolute;right:0;top:6px}
   section{margin-top:40px}section:first-of-type{margin-top:26px}
@@ -275,7 +275,7 @@ var DATA={
   avatar:IMG+"avatar.webp", banner:IMG+"banner.webp",
   bio:"Mad-scientist streamer making insane robots, contraptions, devices, doodads, gizmos, and experiments. Join for extended cuts, early uploads, build notes and all the stuff that was too unstable to put on the main channel.",
   stats:[["Members","4.2k"],["Posts","187"],["Memberships","3",1]],
-  socials:[["youtube","YouTube"],["twitch","Twitch"],["xlogo","X"]],
+  socials:[["youtube","YouTube","https://www.youtube.com/@UwosLab"],["twitch","Twitch","https://www.twitch.tv/uwoslab"],["xlogo","X","https://x.com/uwutoowo1"]],
   tabs:["Home","Posts","Collections","Membership"],
   latest:v("ca7ESC4dXlA","🧪 I Built a PC Inside a PRESSURE CHAMBER [EXTENDED]","Dec 31, 2026","312","94","51:12"),
   sections:[
@@ -321,7 +321,7 @@ var DATA={
     '<button class="more" aria-label="Account menu">'+ic("vdots","i24")+'</button>';
   $("#tabs").innerHTML=DATA.tabs.map(function(t,i){return '<button'+(i?"":' class="on"')+(t==="Membership"?" data-members":"")+'>'+esc(t)+'</button>';}).join("");
   $("#stats").innerHTML=DATA.stats.map(function(s){return '<div'+(s[2]?' data-members style="cursor:pointer"':"")+'><small>'+esc(s[0])+'</small><b>'+esc(s[1])+(s[2]?ic("chev"):"")+'</b></div>';}).join("");
-  $("#soc").innerHTML=DATA.socials.map(function(s){return '<button>'+ic(s[0])+esc(s[1])+'</button>';}).join("");
+  $("#soc").innerHTML=DATA.socials.map(function(s){return '<a href="'+esc(s[2])+'" target="_blank" rel="noopener noreferrer">'+ic(s[0])+esc(s[1])+'</a>';}).join("");
 
   var L=DATA.latest;
   $("#feed").innerHTML='<section><div class="sh"><h2>Latest post</h2></div><button class="latest"><div class="th"><img src="'+esc(L.img)+'" alt=""><div class="tag">'+ic("video")+esc(L.len)+'</div><span class="btn pv">'+ic("play","i18")+'Preview</span></div><div><h3>'+esc(L.title)+'</h3>'+meta(L)+'</div></button></section>'+
@@ -496,10 +496,10 @@ var DATA={
     window.addEventListener("load", playBall);
   } else {
     // Safe: scrolling, plain text, the carousel arrows, and opening, closing or
-    // flipping the membership screen. Every other button or picture detonates.
+    // flipping the membership screen, and his real social links. Every other button or picture detonates.
     document.addEventListener("click", function(e){
       var t=e.target.closest ? e.target : null;
-      if(!t || t.closest("[data-members],.nav,#ovx,#ann")) return;
+      if(!t || t.closest("[data-members],.nav,#ovx,#ann,#soc a")) return;
       if(t.closest("button,img")){ e.preventDefault(); detonate(); }
     }, false);
   }
