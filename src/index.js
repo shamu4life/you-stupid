@@ -1,44 +1,35 @@
 // YOU ARE AN IDIOT — served from a single Cloudflare Worker.
 //
-// Four host-routed front doors, plus a time-gated apex cutover:
-//   * casino subhost (e.g. casino.uwutoowo.com) -> public/seized.html, the fake
+// Five host-routed front doors, all feeding the same idiot engine:
+//   * plain / apex host (e.g. uwutoowo.com) -> public/index.html, "Pootreon", a
+//     Patreon-style creator page for Uwos Lab. Join, the locked posts and nearly
+//     every other button detonate.
+//   * plush subhost (plush.uwutoowo.com) -> public/plush.html, the youtooz
+//     product-page clone. Lived on the apex until Pootreon took over.
+//   * casino subhost (casino.uwutoowo.com) -> public/seized.html, the fake
 //     "domain seized by the FBI" interstitial (unfurls as the CasinoUwO card).
-//     Always served; never redirected, never time-gated.
 //   * milf host (sorryifuckedyour.mom) -> public/milf.html, a fake dating-site
-//     landing page whose CTAs detonate into the idiot engine. Always served;
-//     never redirected, never time-gated.
+//     landing page whose CTAs detonate into the idiot engine.
 //   * singles host (hotsinglesnear.you) -> public/singles.html, a "hot singles
 //     in your area" dating page with a 3-step quiz; every link/button detonates.
-//     Always served; never redirected, never time-gated.
-//   * plain / apex host (e.g. uwutoowo.com):
-//       - BEFORE the cutover moment -> 302 to the real youtooz product page. This
-//         mirrors the Cloudflare Redirect Rule that used to sit in front of the
-//         apex, so the rule can be deleted and the Worker carries the redirect
-//         for the remaining minutes of the drop.
-//       - AT / AFTER the cutover moment -> public/index.html, the youtooz
-//         product-page clone whose "Add to cart" detonates into the idiot engine.
-//     The flip is automatic; nobody has to touch anything at cutover time.
 //
 // Dynamic bits:
-//   * automatic apex cutover — Date.now() vs CUTOVER (drop close + 1s).
 //   * GET /whoami — visitor IP + geo from CF headers (used by multiple pages).
 //   * host routing + unknown-HTML fallback to the host's front door.
 //   * milf + singles hosts double as mbedfx embed domains: a path with no file
 //     here is offered to the mbedfx Worker first (askMbedfx).
 //   * per-host og:/twitter: unfurl-meta absolutization via HTMLRewriter.
 
-const YOUTOOZ_PRODUCT_URL = 'https://youtooz.com/products/uwoslab-the-grillerrr-plush-9-inch';
-
-// The youtooz drop closes 2026-07-19T19:00:00Z (12:00 PT). One second later the
-// apex stops redirecting and starts serving the troll clone. Override without a
-// code change by setting a CUTOVER_ISO var on the Worker (takes effect with no
-// redeploy); this literal is the fallback.
-const DEFAULT_CUTOVER_ISO = '2026-07-19T19:00:01Z';
-
 // A request is on the "casino" front door when its first hostname label is
 // "casino" (casino.uwutoowo.com, casino.you-stupid.workers.dev, ...).
 function isCasinoHost(hostname) {
   return (hostname || '').split('.')[0].toLowerCase() === 'casino';
+}
+
+// A request is on the "plush" front door when its first hostname label is
+// "plush" (plush.uwutoowo.com).
+function isPlushHost(hostname) {
+  return (hostname || '').split('.')[0].toLowerCase() === 'plush';
 }
 
 // A request is on the "milf" front door when the hostname is
@@ -63,21 +54,6 @@ const MILF_FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32
 // Heart-in-a-map-pin mark, same as the singles page logo.
 const SINGLES_FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF2D55"/><stop offset="1" stop-color="#FF7A3D"/></linearGradient></defs><path fill="url(#g)" d="M16 1.6c-6.3 0-11.4 5-11.4 11.2 0 8.2 11.4 17.6 11.4 17.6s11.4-9.4 11.4-17.6C27.4 6.6 22.3 1.6 16 1.6z"/><path fill="#fff" transform="translate(10 6.9) scale(.5)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
 
-function cutoverMs(env) {
-  const t = Date.parse((env && env.CUTOVER_ISO) || DEFAULT_CUTOVER_ISO);
-  return Number.isNaN(t) ? Date.parse(DEFAULT_CUTOVER_ISO) : t;
-}
-
-// Should the apex serve the troll clone (true) or still redirect to youtooz
-// (false)? Time-driven, with an explicit override for testing either state
-// before the real cutover: `?preview=troll` or `?preview=redirect`.
-function apexServesTroll(url, env) {
-  const p = url.searchParams.get('preview');
-  if (p === 'troll') return true;
-  if (p === 'redirect') return false;
-  return Date.now() >= cutoverMs(env);
-}
-
 // The milf and singles hosts double as mbedfx embed domains: swap x.com for
 // hotsinglesnear.you in a post link and it unfurls as the real post in Discord.
 // A path this Worker has no file for is offered to the mbedfx Worker over the
@@ -100,7 +76,7 @@ async function askMbedfx(request, env) {
   return null;
 }
 
-// ?preview=milf / ?preview=singles / ?preview=casino force host routing on any
+// ?preview=plush / milf / singles / casino force host routing on any
 // hostname (for testing on workers.dev previews that lack wildcard DNS).
 function previewHost(url) {
   return (url.searchParams.get('preview') || '').toLowerCase();
@@ -111,19 +87,9 @@ export default {
     const url = new URL(request.url);
     const ph = previewHost(url);
     const casino = ph === 'casino' || isCasinoHost(url.hostname);
-    const milf = !casino && (ph === 'milf' || isMilfHost(url.hostname));
-    const singles = !casino && !milf && (ph === 'singles' || isSinglesHost(url.hostname));
-
-    // Apex/base host, before cutover: 302 to the youtooz product — exactly what
-    // the (now-deletable) Redirect Rule did. 302 + no-store so browsers never
-    // cache the redirect past the cutover moment. The casino, milf and singles
-    // hosts are exempt (they're always served, never redirected).
-    if (!casino && !milf && !singles && !apexServesTroll(url, env)) {
-      return new Response(null, {
-        status: 302,
-        headers: { location: YOUTOOZ_PRODUCT_URL, 'cache-control': 'no-store' },
-      });
-    }
+    const plush = !casino && (ph === 'plush' || isPlushHost(url.hostname));
+    const milf = !casino && !plush && (ph === 'milf' || isMilfHost(url.hostname));
+    const singles = !casino && !plush && !milf && (ph === 'singles' || isSinglesHost(url.hostname));
 
     if (url.pathname === '/whoami') {
       const cf = request.cf || {};
@@ -146,7 +112,7 @@ export default {
 
     // Default /favicon.ico is the "uwoChud" emote — which leaks the gag in the
     // browser tab before anyone even clicks. Serve a host-appropriate icon
-    // instead: the youtooz logo on the clone, the FBI seal on the seizure page,
+    // instead: the Pootreon logo on the apex, the youtooz logo on the plush page, the FBI seal on the seizure page,
     // the lips mark on the milf page, the heart-pin on the singles page.
     // (Detonation swaps to the emote via JS.)
     if (url.pathname === '/favicon.ico') {
@@ -155,7 +121,7 @@ export default {
           headers: { 'content-type': 'image/svg+xml', 'cache-control': 'public, max-age=3600' },
         });
       }
-      const icon = casino ? '/images/FBI_SEAL.png' : '/images/youtooz-logo.svg';
+      const icon = casino ? '/images/FBI_SEAL.png' : plush ? '/images/youtooz-logo.svg' : '/images/pootreon/logo.svg';
       const r = await env.ASSETS.fetch(new URL(icon, request.url));
       return new Response(r.body, {
         status: r.status,
@@ -167,10 +133,10 @@ export default {
     }
 
     // Which front door does this host get for the root / unknown-HTML routes?
-    const frontDoor = casino ? '/seized.html' : milf ? '/milf.html' : singles ? '/singles.html' : '/';
+    const frontDoor = casino ? '/seized.html' : plush ? '/plush.html' : milf ? '/milf.html' : singles ? '/singles.html' : '/';
 
-    // Root of the casino subhost serves the seizure page; root of the milf and
-    // singles hosts serve their dating pages; everything else gets the clone.
+    // The root of each named host serves its own page; everything else gets
+    // Pootreon (public/index.html).
     let res;
     if (frontDoor !== '/' && url.pathname === '/') {
       res = await env.ASSETS.fetch(new URL(frontDoor, request.url));

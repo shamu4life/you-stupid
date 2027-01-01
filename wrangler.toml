@@ -19,6 +19,10 @@ pattern = "uwutoowo.com"
 custom_domain = true
 
 [[routes]]
+pattern = "plush.uwutoowo.com"
+custom_domain = true
+
+[[routes]]
 pattern = "casino.uwutoowo.com"
 custom_domain = true
 
