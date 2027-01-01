@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UwosLab: The Grillerrr Plush (9in) &ndash; Youtooz Collectibles</title>
+<link id="favicon" rel="icon" type="image/svg+xml" href="/images/youtooz-logo.svg?v=2">
+<!-- link unfurl card (paths absolutized per-host by the Worker) -->
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Youtooz Collectibles">
+<meta property="og:title" content="UwosLab: The Grillerrr Plush (9in)">
+<meta property="og:description" content="Nothing beats a good burger and we've got the best cook on the grill! Uwoslab's back at Youtooz with a perfectly juicy summer plush. 9 inches of minky, tricot &amp; felt goodness. $29.99 USD.">
+<meta property="og:url" content="/">
+<meta property="og:image" content="/images/uwo_og.png">
+<meta property="og:image:secure_url" content="/images/uwo_og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:alt" content="UwosLab: The Grillerrr Plush (9in) by Youtooz">
+<meta property="product:price:amount" content="29.99">
+<meta property="product:price:currency" content="USD">
+<meta property="product:availability" content="in stock">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UwosLab: The Grillerrr Plush (9in)">
+<meta name="twitter:description" content="Nothing beats a good burger and we've got the best cook on the grill! Uwoslab's summer plush is back at Youtooz. $29.99 USD.">
+<meta name="twitter:image" content="/images/uwo_og.png">
+<style>
+/* --- youtooz webfonts (self-hosted, mirrored from the real theme) --- */
+@font-face{font-family:'Inter var';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/inter-var.woff2') format('woff2');}
+@font-face{font-family:'Luckiest Guy';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/luckiestguy.woff') format('woff');}
+@font-face{font-family:'Material Icons';font-style:normal;font-weight:400;font-display:block;src:url('/fonts/material-icons.woff2') format('woff2');}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --pink:#ff467f; --pink-grad:linear-gradient(to right,#ff467f 0%,#ff4669 94%);
+  --ink:#232323; --muted:#aeaeae; --line:#e6e8ea; --panel:#f4f4f6;
+  /* per-product "env" theme gradient, straight from the youtooz page: #4e549f -> #d07260 */
+  --grad-bg:linear-gradient(120deg,#4e549f 0%,#d07260 100%);
+  --grad-title:linear-gradient(to right,#4e549f 0%,#d07260 100%);
+  --grad-cd:linear-gradient(225deg,#4e549f 0%,#d07260 100%);
+}
+html{ -webkit-text-size-adjust:100%; }
+body{ min-height:100vh; background:var(--grad-bg); background-attachment:fixed; color:var(--ink);
+  font-family:'Inter var','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+img{ display:block; max-width:100%; }
+button{ font-family:inherit; cursor:pointer; background:none; border:0; }
+a{ color:inherit; text-decoration:none; }
+.mi{ font-family:'Material Icons'; font-weight:normal; font-style:normal; line-height:1; white-space:nowrap;
+  direction:ltr; -webkit-font-feature-settings:'liga'; -webkit-font-smoothing:antialiased; }
+.display{ font-family:'Luckiest Guy','Inter var',cursive; font-weight:400; letter-spacing:.012em; }
+
+/* --- modal --- */
+.modal{ position:relative; width:min(1180px,96vw); margin:22px auto; background:#fff; border-radius:22px;
+  overflow:hidden; box-shadow:0 30px 90px rgba(20,10,40,.4); }
+.close{ position:absolute; top:16px; right:18px; z-index:6; color:#2a2a2a; }
+.close .mi{ font-size:28px; }
+.pad{ padding:26px 30px; }
+@media(max-width:560px){ .modal{ width:100vw; margin:0; border-radius:0; } .pad{ padding:18px 16px; } }
+
+.top{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:34px; align-items:start; }
+@media(max-width:860px){ .top{ grid-template-columns:1fr; gap:22px; } }
+
+/* gallery */
+.gallery{ display:flex; flex-direction:column; }
+.main-wrap{ position:relative; display:flex; align-items:center; justify-content:center; }
+.main-img{ width:100%; aspect-ratio:1/1; object-fit:contain; }
+.badge{ position:absolute; top:2px; left:2px; width:78px; height:78px; z-index:3; display:flex; align-items:center; justify-content:center; }
+.badge svg{ position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+.badge span{ position:relative; color:#fff; font-size:20px; transform:translateY(1px); }
+.arrow{ position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; background:#1b1b1b; color:#fff;
+  display:flex; align-items:center; justify-content:center; border-radius:5px; z-index:2; }
+.arrow .mi{ font-size:24px; }
+.arrow.prev{ left:-10px; } .arrow.next{ right:-10px; }
+.thumbs{ display:flex; gap:12px; margin-top:16px; }
+.thumbs button{ width:76px; height:76px; border:2px solid transparent; border-radius:12px; overflow:hidden; background:var(--panel); padding:0; }
+.thumbs button.active{ border-color:#1b1b1b; }
+.thumbs img{ width:100%; height:100%; object-fit:contain; }
+@media(max-width:860px){
+  .gallery{ display:grid; grid-template-columns:58px 1fr; gap:10px; align-items:start; }
+  .thumbs{ flex-direction:column; margin-top:0; grid-column:1; grid-row:1; }
+  .thumbs button{ width:52px; height:52px; }
+  .main-wrap{ grid-column:2; grid-row:1; }
+  .arrow{ display:none; }
+  .badge{ width:60px; height:60px; } .badge span{ font-size:16px; }
+}
+
+/* info */
+.titlerow{ display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
+.vendor{ font-family:'Inter var',sans-serif; font-weight:900; font-size:.78rem; letter-spacing:.02em;
+  text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+.title{ font-size:2.05rem; line-height:1.04;
+  background:var(--grad-title); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.price{ font-size:1.5rem; color:var(--ink); white-space:nowrap; }
+@media(min-width:861px){ .titlerow{ padding-right:44px; } }
+@media(max-width:860px){ .titlerow{ flex-direction:column; gap:6px; } .title{ font-size:1.9rem; } }
+
+.buy{ display:flex; gap:14px; align-items:center; margin:20px 0 22px; flex-wrap:wrap; }
+.qty{ display:flex; align-items:center; gap:12px; border:1.6px solid #e2e2e6; border-radius:999px; height:56px; padding:0 14px 0 22px; }
+.qty .num{ font-size:1.05rem; font-weight:700; min-width:14px; text-align:center; }
+.qty .steppers{ display:flex; flex-direction:column; align-items:center; color:#333; }
+.qty .steppers .mi{ font-size:20px; height:13px; }
+.atc{ background:var(--pink); background-image:var(--pink-grad); color:#fff; border-radius:999px; height:56px; padding:0 30px;
+  display:flex; align-items:center; gap:11px; font-size:1.3rem; box-shadow:0 8px 20px rgba(255,70,127,.32); transition:transform .12s; }
+.atc:hover{ background-image:linear-gradient(to left,#ff467f 0%,#ff4669 94%); transform:translateY(-1px); }
+.atc.soldout{ background:#d7d7dc; background-image:none; color:#8a8a92; box-shadow:none; cursor:not-allowed; }
+.atc.soldout:hover{ background-image:none; transform:none; }
+.atc .mi{ font-size:22px; }
+
+.countdown{ background:var(--grad-cd); border-radius:8px; padding:22px 18px; text-align:center; margin-bottom:16px; }
+.cd-head{ color:#fff; font-size:1.2rem; margin-bottom:15px; text-shadow:0 1px 2px rgba(0,0,0,.15); }
+.cd-row{ display:flex; align-items:flex-start; justify-content:center; gap:7px; }
+.cd-digits{ display:flex; gap:5px; }
+.cd-d{ width:42px; height:60px; background:rgba(0,0,0,.5); border-radius:5px; color:#fff; font-size:2.25rem;
+  display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; }
+.cd-colon{ color:#fff; font-size:1.8rem; margin-top:14px; }
+.cd-lbl{ font-family:'Inter var',sans-serif; font-weight:900; color:rgba(0,0,0,.5); font-size:.72rem;
+  letter-spacing:.02em; text-transform:uppercase; margin-top:8px; }
+@media(max-width:560px){ .cd-d{ width:32px; height:46px; font-size:1.65rem; } .cd-row{ gap:4px; } .cd-digits{ gap:3px; } .cd-lbl{ font-size:.6rem; } }
+
+.preorder{ border:1.6px solid var(--line); border-radius:16px; padding:20px; text-align:center; }
+.preorder .h{ color:var(--ink); font-size:.98rem; }
+.preorder .d{ background:var(--pink-grad); -webkit-background-clip:text; background-clip:text; color:transparent; font-size:1.3rem; margin-top:8px; }
+
+/* full-bleed marquee */
+.marquee{ background:var(--pink); background-image:var(--pink-grad); overflow:hidden; white-space:nowrap; }
+.marquee-track{ display:inline-flex; gap:56px; padding:15px 28px; animation:marq 18s linear infinite; }
+.marquee-track span{ color:#fff; font-size:1.25rem; }
+@keyframes marq{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* spec table */
+.spec{ display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); border-radius:12px; overflow:hidden; margin:18px 0 6px; }
+.spec .cell{ display:flex; justify-content:space-between; align-items:center; gap:14px; padding:15px 20px; border-bottom:1px solid var(--line); }
+.spec .cell:nth-child(odd){ border-right:1px solid var(--line); }
+.spec .cell .k{ color:var(--muted); font-size:.9rem; }
+.spec .cell .v{ color:var(--ink); font-size:.9rem; text-align:right; }
+@media(max-width:860px){ .spec{ grid-template-columns:1fr; } .spec .cell:nth-child(odd){ border-right:0; } }
+
+.desc{ margin-top:8px; }
+.desc h2{ color:#2a2a2a; font-size:1.5rem; margin:22px 0 12px; }
+.desc p{ color:#232323; font-size:1rem; line-height:1.68; margin-bottom:14px; }
+.desc a{ color:var(--pink); }
+
+/* --- Temu-style "spin to win" welcome wheel --- */
+.wheel-overlay{ position:fixed; inset:0; z-index:1000; display:none; align-items:center; justify-content:center;
+  background:rgba(18,10,28,.62); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); padding:20px; }
+.wheel-overlay.closing{ opacity:0; transition:opacity .4s ease; pointer-events:none; }
+.wheel-card{ position:relative; width:min(380px,94vw); background:#fff;
+  background-image:radial-gradient(circle at 50% -20%, #ffe6ef, #fff 62%);
+  border-radius:24px; padding:28px 24px 26px; text-align:center; box-shadow:0 30px 80px rgba(0,0,0,.45); }
+.wheel-close{ position:absolute; top:12px; right:14px; color:#c2c2ca; }
+.wheel-close .mi{ font-size:24px; }
+.wheel-title{ font-size:1.75rem; line-height:1.05; background:var(--pink-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.wheel-sub{ font-size:.84rem; color:#8a8a92; margin:5px 0 18px; }
+.wheel-stage{ position:relative; width:240px; height:240px; margin:0 auto 20px; }
+.wheel-pointer{ position:absolute; top:-4px; left:50%; transform:translateX(-50%); z-index:3; width:0; height:0;
+  border-left:13px solid transparent; border-right:13px solid transparent; border-top:22px solid #ffb300;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.3)); }
+.wheel-svg{ width:240px; height:240px; display:block; border-radius:50%;
+  box-shadow:0 0 0 6px #ffb300, 0 10px 24px rgba(0,0,0,.28);
+  transition:transform 4.2s cubic-bezier(.16,.7,.2,1); transform:rotate(0deg); }
+.wheel-hub{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; width:54px; height:54px;
+  border-radius:50%; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.28); display:flex; align-items:center; justify-content:center;
+  color:var(--pink); font-size:.9rem; }
+.wheel-spin{ background:var(--pink); background-image:var(--pink-grad); color:#fff; border-radius:999px; height:54px; padding:0 44px;
+  font-size:1.3rem; box-shadow:0 8px 20px rgba(255,70,127,.35); transition:transform .12s; }
+.wheel-spin:hover{ transform:translateY(-1px); }
+.wheel-spin:disabled{ opacity:.75; transform:none; cursor:default; }
+
+/* --- idiot overlay (detonation) --- */
+.idiot{ position:fixed; inset:0; z-index:2147483000; background:#fff; display:none; justify-content:center; align-items:center; }
+.idiot.live{ display:flex; }
+.flash{ position:absolute; inset:0; background:#fff; display:flex; flex-direction:column; justify-content:center;
+  align-items:center; gap:5vh; animation:flashinv 666ms step-end infinite; }
+@keyframes flashinv{ 0%{filter:invert(0)} 50%{filter:invert(1)} 100%{filter:invert(0)} }
+.yai{ font-family:'Times New Roman',Times,serif; color:#000; font-size:10vw; line-height:1; white-space:nowrap; }
+.faces{ display:flex; gap:7vw; align-items:center; }
+.faces img{ width:13vw; max-width:150px; height:auto; -webkit-user-select:none; user-select:none; }
+.sp{ position:absolute; left:0; top:0; will-change:transform; }
+.sp>.fb,.sp>.fw{ position:absolute; inset:0; background:center/contain no-repeat; background-image:url("/images/emote.png"); }
+.sp>.fw{ filter:invert(1); }
+@keyframes key-black{ from,to{visibility:visible} 50%{visibility:hidden} }
+@keyframes key-white{ from,to{visibility:hidden} 50%{visibility:visible} }
+.frame-black{ animation:key-black step-end 666ms infinite; }
+.frame-white{ animation:key-white step-end 666ms infinite; }
+</style>
+</head>
+<body>
+
+<div class="modal">
+  <button class="close" aria-label="Close"><i class="mi">&#xe5cd;</i></button>
+
+  <div class="pad">
+    <div class="top">
+      <!-- gallery -->
+      <div class="gallery">
+        <div class="main-wrap">
+          <div class="badge"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="b9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a5cd6"/><stop offset="1" stop-color="#9b52c6"/></linearGradient></defs><polygon fill="url(#b9)" points="50.0,2.0 58.7,12.0 70.8,6.8 74.3,19.5 87.5,20.1 85.1,33.1 96.8,39.3 89.0,50.0 96.8,60.7 85.1,66.9 87.5,79.9 74.3,80.5 70.8,93.2 58.7,88.0 50.0,98.0 41.3,88.0 29.2,93.2 25.7,80.5 12.5,79.9 14.9,66.9 3.2,60.7 11.0,50.0 3.2,39.3 14.9,33.1 12.5,20.1 25.7,19.5 29.2,6.8 41.3,12.0"/></svg><span class="display">9"</span></div>
+          <button class="arrow prev" aria-label="Previous"><i class="mi">&#xe5cb;</i></button>
+          <img class="main-img" id="mainImg" src="/images/uwo1.png" alt="UwosLab: The Grillerrr Plush (9in)">
+          <button class="arrow next" aria-label="Next"><i class="mi">&#xe5cc;</i></button>
+        </div>
+        <div class="thumbs" id="thumbs">
+          <button class="active" data-i="0"><img src="/images/uwo1.png" alt=""></button>
+          <button data-i="1"><img src="/images/uwo2.png" alt=""></button>
+          <button data-i="2"><img src="/images/uwo3.png" alt=""></button>
+          <button data-i="3"><img src="/images/uwo4.png" alt=""></button>
+          <button data-i="4"><img src="/images/uwo5.png" alt=""></button>
+        </div>
+      </div>
+
+      <!-- info -->
+      <div class="info">
+        <div class="titlerow">
+          <div>
+            <div class="vendor display">Plush</div>
+            <h1 class="title display">UwosLab: The Grillerrr Plush (9in)</h1>
+          </div>
+          <div class="price display">$29.99 USD</div>
+        </div>
+
+        <div class="buy">
+          <div class="qty">
+            <span class="num">1</span>
+            <span class="steppers"><i class="mi">&#xe5c7;</i><i class="mi">&#xe5c5;</i></span>
+          </div>
+          <button class="atc display" id="addToCart" type="button"><i class="mi">&#xe8cb;</i> Add to cart</button>
+        </div>
+
+        <div class="countdown">
+          <div class="cd-head display">Only available for a limited time</div>
+          <div class="cd-row">
+            <div class="cd-unit"><div class="cd-digits"><span class="cd-d display">0</span><span class="cd-d display">0</span></div><div class="cd-lbl display">Days</div></div>
+            <div class="cd-colon display">:</div>
+            <div class="cd-unit"><div class="cd-digits"><span class="cd-d display">0</span><span class="cd-d display">0</span></div><div class="cd-lbl display">Hours</div></div>
+            <div class="cd-colon display">:</div>
+            <div class="cd-unit"><div class="cd-digits"><span class="cd-d display">0</span><span class="cd-d display">0</span></div><div class="cd-lbl display">Minutes</div></div>
+            <div class="cd-colon display">:</div>
+            <div class="cd-unit"><div class="cd-digits"><span class="cd-d display">0</span><span class="cd-d display">0</span></div><div class="cd-lbl display">Seconds</div></div>
+          </div>
+        </div>
+
+        <div class="preorder">
+          <div class="h display">Pre-order item. Estimated Departure:</div>
+          <div class="d display">November 1 &ndash; November 30</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="display">Ships Worldwide</span><span class="display">Ships Worldwide</span><span class="display">Ships Worldwide</span><span class="display">Ships Worldwide</span><span class="display">Ships Worldwide</span><span class="display">Ships Worldwide</span><span class="display">Ships Worldwide</span><span class="display">Ships Worldwide</span>
+    </div>
+  </div>
+
+  <div class="pad">
+    <div class="spec">
+      <div class="cell"><span class="k display">Height</span><span class="v display">9"</span></div>
+      <div class="cell"><span class="k display">Release</span><span class="v display">June 21</span></div>
+      <div class="cell"><span class="k display">Colorway</span><span class="v display">Flame Grilled</span></div>
+      <div class="cell"><span class="k display">Departs</span><span class="v display">November 1 &ndash; November 30</span></div>
+    </div>
+
+    <div class="desc">
+      <h2 class="display">The Plush</h2>
+      <p>Nothing beats a good burger and we&rsquo;ve got the best cook on the grill! Uwoslab&rsquo;s back at Youtooz with a perfectly juicy summer plush! Sitting at 9 inches tall with his legs kicked forward and dressed in two-tone brown shoes, khaki pants, a blue t-shirt and flame-printed apron that says &ldquo;spicy Boi&rdquo; on the chest pocket, he holds a large spatula in his right hand as black shades rest over blushing cheeks and an open mouth while a white chef&rsquo;s hat rests on his grey hair. This plush is packed to the seams with 100% PP cotton and is made of the minky and tricot materials with accents of felt, perfect for cuddling or flipping burgers with!</p>
+      <h2 class="display">About UwosLab</h2>
+      <p>UwosLab is a mad scientist, Twitch streamer and YouTuber! Bringing the weirdest, wildest and absolutely bonkers creations to life with the power of science, his (completely safe) DIY projects have electrified his nearly 436k YouTube subscribers and 94k Twitch followers!</p>
+      <p>Please check out our <a href="#">shipping rates</a> and <a href="#">shipping times</a> on our shipping policy page.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Temu-style "spin to win" welcome wheel (shown once per session by JS) -->
+<div class="wheel-overlay" id="wheelOverlay">
+  <div class="wheel-card">
+    <button class="wheel-close" id="wheelClose" aria-label="Close"><i class="mi">&#xe5cd;</i></button>
+    <div class="wheel-title display" id="wheelTitle">Spin to win!</div>
+    <div class="wheel-sub" id="wheelSub">First-visit welcome bonus &mdash; one spin, guaranteed prize</div>
+    <div class="wheel-stage">
+      <div class="wheel-pointer"></div>
+      <svg id="wheelSvg" viewBox="0 0 220 220" class="wheel-svg"><path d="M110,110 L110.0,6.0 A104,104 0 0 1 183.5,36.5 Z" fill="#ff467f" stroke="#fff" stroke-width="2"/><path d="M110,110 L183.5,36.5 A104,104 0 0 1 214.0,110.0 Z" fill="#4e549f" stroke="#fff" stroke-width="2"/><path d="M110,110 L214.0,110.0 A104,104 0 0 1 183.5,183.5 Z" fill="#ffb300" stroke="#fff" stroke-width="2"/><path d="M110,110 L183.5,183.5 A104,104 0 0 1 110.0,214.0 Z" fill="#7b4fae" stroke="#fff" stroke-width="2"/><path d="M110,110 L110.0,214.0 A104,104 0 0 1 36.5,183.5 Z" fill="#ff467f" stroke="#fff" stroke-width="2"/><path d="M110,110 L36.5,183.5 A104,104 0 0 1 6.0,110.0 Z" fill="#4e549f" stroke="#fff" stroke-width="2"/><path d="M110,110 L6.0,110.0 A104,104 0 0 1 36.5,36.5 Z" fill="#ffb300" stroke="#fff" stroke-width="2"/><path d="M110,110 L36.5,36.5 A104,104 0 0 1 110.0,6.0 Z" fill="#7b4fae" stroke="#fff" stroke-width="2"/><text x="136.3" y="46.6" fill="#fff" font-family="Luckiest Guy" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(22.5 136.3 46.6)">15%</text><text x="173.4" y="83.7" fill="#fff" font-family="Luckiest Guy" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(67.5 173.4 83.7)">20%</text><text x="173.4" y="136.3" fill="#fff" font-family="Luckiest Guy" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(112.5 173.4 136.3)">30%</text><text x="136.3" y="173.4" fill="#fff" font-family="Luckiest Guy" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(157.5 136.3 173.4)">10%</text><text x="83.7" y="173.4" fill="#fff" font-family="Luckiest Guy" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(202.5 83.7 173.4)">50%</text><text x="46.6" y="136.3" fill="#fff" font-family="Luckiest Guy" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(247.5 46.6 136.3)">25%</text><text x="46.6" y="83.7" fill="#fff" font-family="Luckiest Guy" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(292.5 46.6 83.7)">70%</text><text x="83.7" y="46.6" fill="#fff" font-family="Luckiest Guy" font-size="12" text-anchor="middle" dominant-baseline="central" transform="rotate(337.5 83.7 46.6)">40%</text></svg>
+      <div class="wheel-hub display">UwO</div>
+    </div>
+    <button class="wheel-spin display" id="wheelSpin">Spin</button>
+  </div>
+</div>
+
+<!-- detonation stage (hidden until a click) -->
+<main class="idiot" id="youare-container"><div class="flash"><div class="yai">you are an idiot</div><div class="faces"><img src="/images/emote.png" alt=""><img src="/images/emote.png" alt=""><img src="/images/emote.png" alt=""></div></div></main>
+<audio id="snd" src="/media/voice1.mp3" loop playsinline></audio>
+
+<script>
+(function(){
+  var snd = document.getElementById("snd");
+  var stage = document.getElementById("youare-container");
+  var isPopup = !!window.opener;
+  var W = 357, H = 330;
+
+  function rnd(a,b){ return Math.random()*(b-a)+a; }
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function speed(){ return (Math.random()<0.5?-1:1)*rnd(6,14); }
+
+  function setFavicon(href){
+    var l=document.getElementById("favicon");
+    if(!l){ l=document.createElement("link"); l.id="favicon"; l.rel="icon"; document.head.appendChild(l); }
+    l.type = /\.svg(\?|$)/.test(href) ? "image/svg+xml" : "";
+    l.href=href;
+  }
+  var idiotMode=false;
+  function becomeIdiot(){
+    idiotMode=true;
+    document.title="YOU ARE AN IDIOT!";
+    setFavicon("/images/emote.png");
+    try{ document.body.style.overflow="hidden"; }catch(e){}
+    if(stage) stage.classList.add("live");
+  }
+
+  // --- AUDIO --- (gapless stacked voices, sample-accurate, end-silence trimmed) ---
+  var actx=null, clips=null, voices=0, MAXV=8, master=null, want=0, ready=false;
+  var GAP=0.10;
+  function audioInit(){
+    if(actx) return;
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC){ try{ snd.loop=true; snd.play(); }catch(e){} return; }
+    actx=new AC();
+    master=actx.createDynamicsCompressor();
+    master.connect(actx.destination);
+    function load(u){ return fetch(u).then(function(r){ return r.arrayBuffer(); }).then(function(ab){ return actx.decodeAudioData(ab); }); }
+    function mono(buf){
+      var n=buf.length, ch=buf.numberOfChannels, d=new Float32Array(n), c, i, cd;
+      for(c=0;c<ch;c++){ cd=buf.getChannelData(c); for(i=0;i<n;i++) d[i]+=cd[i]/ch; }
+      var thr=0.006, s=0, e=n-1;
+      while(s<n && Math.abs(d[s])<thr) s++;
+      while(e>s && Math.abs(d[e])<thr) e--;
+      if(e<=s){ s=0; e=n-1; }
+      var f=d.subarray(s, e+1), out=actx.createBuffer(1, f.length, actx.sampleRate);
+      out.getChannelData(0).set(f);
+      return out;
+    }
+    Promise.all([load("/media/voice1.mp3"), load("/media/voice2.mp3")]).then(function(bufs){
+      clips=[mono(bufs[0]), mono(bufs[1])];
+      ready=true; pump();
+    }).catch(function(){ try{ snd.loop=true; snd.play(); }catch(e){} });
+  }
+  function chain(when){
+    var c=clips[(Math.random()<0.5)?0:1];
+    var src=actx.createBufferSource(); src.buffer=c;
+    var g=actx.createGain(); g.gain.value=0.5;
+    src.connect(g); g.connect(master);
+    src.start(when);
+    var nextAt=when + c.duration + GAP;
+    src.onended=function(){ var t=actx.currentTime; chain(nextAt>t?nextAt:t); };
+  }
+  function startVoice(){
+    chain(actx.currentTime + (voices===0 ? 0 : Math.random()*1.5));
+    voices++;
+  }
+  function pump(){ while(ready && voices<want && voices<MAXV) startVoice(); }
+  function addVoices(n){ want=Math.min(MAXV, want+n); audioInit(); if(actx && actx.state==="suspended") actx.resume(); pump(); }
+
+  // --- popups bounce within their current screen ---
+  function bounds(){ var L=(screen.availLeft||0),T=(screen.availTop||0); return {L:L,T:T,R:L+screen.availWidth,B:T+screen.availHeight}; }
+  var B=bounds();
+  function openWindow(){
+    var x=Math.floor(rnd(B.L,Math.max(B.L+1,B.R-W)));
+    var y=Math.floor(rnd(B.T,Math.max(B.T+1,B.B-H)));
+    try{ window.open("/","_blank","menubar=no,status=no,toolbar=no,resizable=no,scrollbars=no,width="+W+",height="+H+",left="+x+",top="+y); }catch(e){}
+  }
+  function proCreate(n){ for(var i=0;i<n;i++) openWindow(); }
+
+  // Mobile keeps the chaos IN-PAGE: bouncing smileys + a buzz instead of popups.
+  var MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  var spriteLayer=null, sprites=[], MAXSPRITES=48, ticking=false;
+  function spawnSprite(){
+    if(sprites.length>=MAXSPRITES) return;
+    if(!spriteLayer){ spriteLayer=document.createElement("div"); spriteLayer.style.cssText="position:fixed;inset:0;z-index:2147483001;pointer-events:none;overflow:hidden"; document.body.appendChild(spriteLayer); }
+    var sz=80+Math.random()*90;
+    var el=document.createElement("div");
+    el.className="sp";
+    el.style.width=sz+"px"; el.style.height=sz+"px";
+    el.innerHTML='<div class="fb frame-black"></div><div class="fw frame-white"></div>';
+    spriteLayer.appendChild(el);
+    sprites.push({el:el, x:Math.random()*Math.max(1,innerWidth-sz), y:Math.random()*Math.max(1,innerHeight-sz),
+      vx:(Math.random()<0.5?-1:1)*(2+Math.random()*5), vy:(Math.random()<0.5?-1:1)*(2+Math.random()*5), w:sz, h:sz});
+    if(!ticking){ ticking=true; requestAnimationFrame(tickSprites); }
+  }
+  function tickSprites(){
+    var ww=innerWidth, hh=innerHeight, i, s;
+    for(i=0;i<sprites.length;i++){
+      s=sprites[i];
+      s.x+=s.vx; s.y+=s.vy;
+      if(s.x<=0){s.x=0;s.vx=Math.abs(s.vx);} else if(s.x>=ww-s.w){s.x=ww-s.w;s.vx=-Math.abs(s.vx);}
+      if(s.y<=0){s.y=0;s.vy=Math.abs(s.vy);} else if(s.y>=hh-s.h){s.y=hh-s.h;s.vy=-Math.abs(s.vy);}
+      s.el.style.transform="translate("+s.x+"px,"+s.y+"px)";
+    }
+    requestAnimationFrame(tickSprites);
+  }
+  function multiply(n){
+    if(MOBILE){ for(var i=0;i<n;i++) spawnSprite(); if(navigator.vibrate){ try{ navigator.vibrate(80); }catch(e){} } }
+    else { proCreate(n); }
+  }
+
+  var px=(typeof window.screenX==="number"?window.screenX:B.L);
+  var py=(typeof window.screenY==="number"?window.screenY:B.T);
+  var vx=speed(), vy=speed();
+  function playBall(){
+    vx=clamp(vx+rnd(-3,3),-26,26); vy=clamp(vy+rnd(-3,3),-26,26);
+    if(Math.abs(vx)<2) vx=speed(); if(Math.abs(vy)<2) vy=speed();
+    px+=vx; py+=vy;
+    if(px<=B.L){px=B.L;vx=Math.abs(vx);} else if(px>=B.R-W){px=B.R-W;vx=-Math.abs(vx);}
+    if(py<=B.T){py=B.T;vy=Math.abs(vy);} else if(py>=B.B-H){py=B.B-H;vy=-Math.abs(vy);}
+    try{ window.moveTo(Math.round(px),Math.round(py)); }catch(e){}
+    setTimeout(playBall,16);
+  }
+
+  // --- the gotcha: any real click flips straight into the chaos, in place ---
+  var detonated=false;
+  function detonate(){
+    if(detonated) return; detonated=true;
+    becomeIdiot();
+    addVoices(2);
+    multiply(6);
+  }
+
+  if(isPopup){
+    // Popups skip the storefront entirely: straight to dancing + bouncing.
+    var kids=[].slice.call(document.body.children);
+    for(var k=0;k<kids.length;k++){ if(kids[k]!==stage && kids[k]!==snd) kids[k].style.display="none"; }
+    becomeIdiot();
+    window.addEventListener("load", playBall);
+  } else {
+    var wheelOpen=false;   // true while the spin-to-win wheel covers the page
+
+    // Live drop countdown: 1 min 30 sec on load, ticking down to zero.
+    var cdD=document.querySelectorAll(".cd-d");
+    if(cdD.length>=8){
+      var m=location.search.match(/[?&]cd=(\d+)/), secs=m?parseInt(m[1],10):90; if(!(secs>0)) secs=90;
+      var deadline=Date.now()+secs*1000, cdTimer;
+      function two(v,i){ cdD[i*2].textContent=Math.floor(v/10); cdD[i*2+1].textContent=v%10; }
+      function tick(){
+        var left=Math.max(0, Math.round((deadline-Date.now())/1000));
+        two(Math.floor(left/86400),0); two(Math.floor(left%86400/3600),1);
+        two(Math.floor(left%3600/60),2); two(left%60,3);
+        if(left<=0 && cdTimer){ clearInterval(cdTimer); cdTimer=null; soldOut(); }
+      }
+      cdTimer=setInterval(tick,1000); tick();
+    }
+
+    // When the drop closes: flip to SOLD OUT (the "you missed it" beat), then a
+    // moment later auto-reveal the flashing figure -- silent, since there's been
+    // no user gesture yet. The first click after that erupts into the full
+    // sound + popups (via the click handler -> detonate, and moreChaos).
+    var ended=false;
+    function soldOut(){
+      if(ended || detonated) return; ended=true;
+      var atc=document.getElementById("addToCart");
+      if(atc){ atc.classList.add("soldout"); atc.textContent="Sold out"; }
+      var head=document.querySelector(".cd-head");
+      if(head) head.textContent="This drop has ended";
+      setTimeout(function(){ if(!detonated) becomeIdiot(); }, 1200);
+    }
+
+    // Temu-style "spin to win" welcome wheel -- shows once per session on the
+    // first visit, lands on a random % off, and "applies" it to the price. Its
+    // own clicks are kept from the detonate handler (stopPropagation + the
+    // wheelOpen gate) so it can spin before the page ever flips.
+    (function initWheel(){
+      var ov=document.getElementById("wheelOverlay");
+      if(!ov) return;
+      var seen=null; try{ seen=sessionStorage.getItem("uwo_wheel"); }catch(e){}
+      if(seen){ if(ov.parentNode) ov.parentNode.removeChild(ov); return; }
+      try{ sessionStorage.setItem("uwo_wheel","1"); }catch(e){}
+      wheelOpen=true; ov.style.display="flex";
+      ov.addEventListener("click", function(e){ e.stopPropagation(); }, false);
+      var svg=document.getElementById("wheelSvg"), btn=document.getElementById("wheelSpin"),
+          title=document.getElementById("wheelTitle"), sub=document.getElementById("wheelSub"),
+          closeBtn=document.getElementById("wheelClose");
+      var prizes=[15,20,30,10,50,25,70,40], mids=[22.5,67.5,112.5,157.5,202.5,247.5,292.5,337.5];
+      var spun=false, won=0;
+      function closeWheel(){ wheelOpen=false; ov.classList.add("closing"); setTimeout(function(){ if(ov.parentNode) ov.parentNode.removeChild(ov); }, 420); }
+      function applyDiscount(pct){
+        var np=(29.99*(1-pct/100)).toFixed(2), pr=document.querySelector(".price");
+        if(pr) pr.innerHTML='<span style="color:#b4b4bd;text-decoration:line-through;font-size:.68em">$29.99</span> $'+np+' USD <span style="background:#ff467f;color:#fff;border-radius:6px;padding:1px 7px;font-size:.5em;vertical-align:middle">-'+pct+'%</span>';
+      }
+      btn.addEventListener("click", function(){
+        if(!spun){
+          spun=true; btn.disabled=true; title.textContent="Good luck!"; sub.textContent="Spinning…";
+          var i=Math.floor(Math.random()*8), jitter=Math.random()*28-14, target=360*5+(360-mids[i])+jitter;
+          won=prizes[i]; if(svg) svg.style.transform="rotate("+target+"deg)";
+          setTimeout(function(){
+            title.textContent="🎉 You won "+won+"% OFF!";
+            sub.textContent="Discount applied — shop now before it expires!";
+            btn.disabled=false; btn.textContent="Claim & Shop";
+          }, 4300);
+        } else { applyDiscount(won); closeWheel(); }
+      }, false);
+      closeBtn.addEventListener("click", function(){ if(spun && won) applyDiscount(won); closeWheel(); }, false);
+    })();
+
+    // Gallery is the ONLY safe zone -- thumbnails + arrows flip the picture.
+    var imgs=["/images/uwo1.png","/images/uwo2.png","/images/uwo3.png","/images/uwo4.png","/images/uwo5.png"];
+    var idx=0, mainImg=document.getElementById("mainImg"), thumbs=document.getElementById("thumbs");
+    function show(i){
+      idx=(i%imgs.length+imgs.length)%imgs.length;
+      if(mainImg) mainImg.src=imgs[idx];
+      var all=thumbs?thumbs.querySelectorAll("button"):[];
+      for(var k=0;k<all.length;k++) all[k].classList.toggle("active", k===idx);
+    }
+    // Every click that is NOT on the gallery flips into the idiot page.
+    document.addEventListener("click", function(e){
+      if(wheelOpen) return;   // the wheel is up; let it handle its own clicks
+      var t=e.target;
+      var inGallery = t.closest ? t.closest(".gallery") : null;
+      if(inGallery){
+        var tb = t.closest("#thumbs button");
+        if(tb){ show(parseInt(tb.getAttribute("data-i"),10)||0); return; }
+        var ar = t.closest(".arrow");
+        if(ar){ show(idx + (ar.classList.contains("next") ? 1 : -1)); return; }
+        return; // clicking the main image / empty gallery space is harmless
+      }
+      e.preventDefault();
+      detonate();
+    }, false);
+  }
+
+  // After the reveal, any further press stacks more voices + popups.
+  function moreChaos(e){
+    if(!idiotMode) return;
+    if(e && e.type==="keydown" && e.repeat) return;
+    if(isPopup){ addVoices(1); multiply(3); return; }
+    addVoices(1); multiply(6);
+  }
+  window.addEventListener("pointerdown", moreChaos, true);
+  window.addEventListener("keydown", moreChaos, true);
+
+  // Warn on close everywhere (browser shows its own generic dialog).
+  window.onbeforeunload=function(){ return "Are you an idiot?"; };
+  // Right-click block + anti-escape alert stay gated until the reveal.
+  window.oncontextmenu=function(){ if(idiotMode) return false; };
+  window.onkeydown=function(e){
+    if(!idiotMode) return;
+    var kk=(e||window.event).key;
+    if(["Control","Alt","Delete","F4"].indexOf(kk)>=0){ alert("You are an idiot!"); }
+    return null;
+  };
+})();
+</script>
+</body>
+</html>
